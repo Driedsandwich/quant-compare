@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "label": "合成例 A",
+  "instrument": "SYNTHETIC_EXAMPLE_ASSET",
+  "currency": "EUR",
+  "calendar": "synthetic example dates",
+  "price_basis": "synthetic simple returns",
+  "valuation_start": "2020-12-31",
+  "return_unit": "decimal",
+  "cost_model": "entry_before_return_exit_after",
+  "initial_position": 0,
+  "terminal_liquidation": true,
+  "cost_bps": 5,
+  "signal_lag_observations": 2,
+  "data_id": "synthetic-handcheck-v1",
+  "code_id": "synthetic-arithmetic-example-v1",
+  "evaluation_period_status": "synthetic example; not investment results",
+  "search_history_status": "not alpha research; synthetic fixture only"
+}

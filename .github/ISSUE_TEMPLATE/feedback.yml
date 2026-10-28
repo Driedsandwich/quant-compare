@@ -1,0 +1,49 @@
+name: 試用の感想・不具合
+description: 非機密の概要だけで試用状況を知らせる
+title: "[感想] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このIssueは公開されます。生CSV、meta.json、結果全文、顧客名、連絡先、戦略の秘密は貼らないでください。
+        下書きを保存しただけでは送信されません。送信前に本文を確認してください。
+  - type: dropdown
+    id: input-kind
+    attributes:
+      label: 試した入力
+      options:
+        - 同梱サンプル
+        - 自分の入力
+        - 起動前
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 試用の到達点
+      options:
+        - 結果まで得られた
+        - 入力の準備で止まった
+        - 比較中にエラーが出た
+        - 起動で止まった
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: 確かめたかったこと・役立った点・困った点
+      description: 非機密の概要だけを記入してください。再利用したい場面もあれば記入できます。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS・Python・ブラウザ・エラーコード
+      description: 分かる範囲で。個人名を含むパスやログ全文は不要です。
+  - type: checkboxes
+    id: public-check
+    attributes:
+      label: 公開内容の確認
+      options:
+        - label: この内容が公開されることを理解し、個人情報・秘密情報・生データを含めていません。
+          required: true

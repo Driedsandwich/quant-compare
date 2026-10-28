@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="二つの日次計算明細をローカルで比較する Quant Compare β。明細と申告条件の差を確認し、結果を保存できます。">
+  <title>Quant Compare — 日次明細の比較 β</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">比較する明細へ</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Quant Compare ホーム"><span class="brand-mark" aria-hidden="true">Q<span>≍</span></span><span>Quant Compare <small>β</small></span></a>
+    <nav aria-label="使い方"><a href="/INTRO.html" target="_blank" rel="noopener">はじめに</a><a href="/INPUT_GUIDE.md" target="_blank" rel="noopener">入力仕様</a><a href="#feedback">フィードバック</a></nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">RESEARCH WORKBENCH <span>LOCAL BETA</span></p><h1 id="page-title">日次明細の比較 <span>β</span></h1><p class="intro-copy">二つの計算結果。その差を、明細と条件から確認する。</p></div>
+      <p class="local-note"><span class="local-dot" aria-hidden="true"></span>この PC 内で処理<br><span>外部送信・アクセス解析なし</span></p>
+    </section>
+    <p class="scope-note">対象：日次・単一資産・保有率 0 / 1 の long / cash。初期は現金、期末は全決済。部分保有・空売り・日中取引は対象外です。</p>
+
+    <div id="connection-message" class="connection-message" role="status">ローカルサーバーに接続しています…</div>
+    <button id="reconnect-button" class="button quiet" type="button" hidden>接続を確認</button>
+    <noscript><p class="notice error-notice">比較画面には JavaScript が必要です。ブラウザーで JavaScript を有効にして、このページを開き直してください。</p></noscript>
+
+    <section id="workbench" class="workbench" aria-labelledby="input-title">
+      <div class="section-heading"><div><p class="step-label">01 / INPUT</p><h2 id="input-title">比較する明細</h2></div><a href="/INPUT_GUIDE.md" target="_blank" rel="noopener" class="text-link">4 ファイルの作り方 ↗</a></div>
+      <fieldset class="source-picker"><legend class="visually-hidden">入力の選択</legend><label><input type="radio" name="source" value="sample" checked><span>サンプルを試す</span></label><label><input type="radio" name="source" value="own"><span>自分の 4 ファイル</span></label></fieldset>
+
+      <div id="sample-controls" class="sample-controls"><div><label for="sample-case">サンプルの条件</label><select id="sample-case" disabled><option value="">読み込み中…</option></select></div><p>最初はサンプルで、差がどのように表示されるか確認できます。</p></div>
+      <div id="own-guidance" class="own-guidance" hidden><p>A と B に、それぞれ条件を記した <code>meta.json</code> と日次明細の <code>returns.csv</code> を選択します。</p><p><a href="/templates/meta.json" download="meta.json">条件のテンプレート</a><span aria-hidden="true"> · </span><a href="/templates/returns.csv" download="returns.csv">明細のテンプレート</a><span class="helper">JSON：20,000 バイト以下 / CSV：4,000,000 バイト以下</span></p></div>
+
+      <div class="paired-inputs">
+        <section class="input-panel" aria-labelledby="input-a-title"><div class="panel-heading"><span class="run-letter">A</span><div><h3 id="input-a-title">基準にする明細</h3><p>差を見るときの比較元</p></div></div><div class="sample-file-info"><span>同梱サンプル</span><p>条件 <code>meta.json</code><br>明細 <code>returns.csv</code></p></div><div class="own-file-inputs" hidden><div class="file-field"><label for="a-meta">A の条件 <code>meta.json</code></label><input id="a-meta" type="file" accept=".json,application/json" aria-describedby="a-meta-status"><p id="a-meta-status" class="file-status">未選択</p></div><div class="file-field"><label for="a-csv">A の日次明細 <code>returns.csv</code></label><input id="a-csv" type="file" accept=".csv,text/csv" aria-describedby="a-csv-status"><p id="a-csv-status" class="file-status">未選択</p></div></div></section>
+        <section class="input-panel" aria-labelledby="input-b-title"><div class="panel-heading"><span class="run-letter">B</span><div><h3 id="input-b-title">比べる明細</h3><p>A との違いを確認する対象</p></div></div><div class="sample-file-info"><span>同梱サンプル</span><p>条件 <code>meta.json</code><br>明細 <code>returns.csv</code></p></div><div class="own-file-inputs" hidden><div class="file-field"><label for="b-meta">B の条件 <code>meta.json</code></label><input id="b-meta" type="file" accept=".json,application/json" aria-describedby="b-meta-status"><p id="b-meta-status" class="file-status">未選択</p></div><div class="file-field"><label for="b-csv">B の日次明細 <code>returns.csv</code></label><input id="b-csv" type="file" accept=".csv,text/csv" aria-describedby="b-csv-status"><p id="b-csv-status" class="file-status">未選択</p></div></div></section>
+      </div>
+      <div class="compare-bridge" aria-hidden="true"><span>明細の整合性</span><span>比較条件・日付</span><span>数値と条件の差</span></div>
+      <div class="compare-action"><button id="compare-button" class="button primary" type="button" disabled><span class="button-label">サンプルで比較</span><span aria-hidden="true">↓</span></button><p id="input-status">読み込み後に比較できます。</p></div>
+      <div id="error-message" class="notice error-notice" role="alert" tabindex="-1" hidden></div>
+    </section>
+
+    <section id="result-section" class="result-section" aria-labelledby="result-title" aria-busy="false">
+      <div class="section-heading"><div><p class="step-label">02 / COMPARE</p><h2 id="result-title" tabindex="-1">比較結果</h2></div><p id="result-source" class="helper"></p></div>
+      <p id="result-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="result-empty" class="result-empty"><span class="empty-symbol" aria-hidden="true">A ≍ B</span><p>ここに比較結果が表示されます。</p><span>サンプル、または自分の 4 ファイルを選んで比較してください。</span></div>
+      <div id="result-content" hidden></div>
+      <div id="result-downloads" class="download-bar" hidden><div><h3>この比較を保存する</h3><p>保存ファイルには明細のラベルや比較結果が含まれます。共有前に内容を確認してください。</p></div><div class="button-group"><button id="download-html" class="button secondary" type="button">レポート HTML</button><button id="download-json" class="button secondary" type="button">結果 JSON</button></div></div>
+      <details class="limits"><summary>この比較で分かること・分からないこと</summary><div><p>開示された日次明細の整合性、申告条件の違い、数値差を確認します。許容差は日次の小数リターン等に対する絶対差 1e−10 です。</p><ul><li>一致しても、両方に共通する誤りや戦略の有効性は検証できません。</li><li>元コード・データと申告内容の一致は、別途確認が必要です。</li><li>日付の検査だけでは、将来情報の混入がないとは判定できません。時刻、公表遅延、過去版データは対象外です。</li><li>費用を揃えて差が消えても、唯一の根本原因が費用だとは断定できません。</li></ul></div></details>
+    </section>
+
+    <section id="feedback" class="feedback-section" aria-labelledby="feedback-title"><div class="section-heading"><div><p class="step-label">03 / FEEDBACK — 任意</p><h2 id="feedback-title">使ってみて、どうでしたか。</h2></div><a href="/FEEDBACK.md" target="_blank" rel="noopener" class="text-link">フィードバックについて ↗</a></div><p class="feedback-intro">困った点や役に立った点を、下書きとして保存できます。入力ファイル・比較結果・明細のラベルは自動で含めません。</p>
+      <form id="feedback-form"><div class="form-row"><div><label for="feedback-kind">内容</label><select id="feedback-kind" name="kind"><option value="feedback">使い勝手のフィードバック</option><option value="consultation">個別の相談</option></select></div><div><label for="feedback-tried">試したもの</label><select id="feedback-tried" name="tried"><option value="">選択してください</option><option value="sample">サンプル</option><option value="own">自分の明細</option><option value="both">サンプルと自分の明細</option><option value="none">まだ比較していない</option></select></div></div><div class="form-row"><div><label for="feedback-problem">困った点 <span>任意</span></label><textarea id="feedback-problem" name="problem" rows="4" maxlength="3000" placeholder="例：どの条件を揃えればよいか迷った"></textarea></div><div><label for="feedback-useful">役に立った点 <span>任意</span></label><textarea id="feedback-useful" name="useful" rows="4" maxlength="3000" placeholder="例：費用条件の違いを確認できた"></textarea></div></div><div id="consultation-fields" hidden><div class="form-row"><div><label for="feedback-request">相談したいこと <span>任意・非機密の範囲で</span></label><textarea id="feedback-request" name="request" rows="3" maxlength="3000" placeholder="目的や確認したいことを書いてください"></textarea></div><div><label for="feedback-budget">予算の目安 <span>任意</span></label><input id="feedback-budget" name="budget" type="text" maxlength="120" placeholder="未定でも構いません"><p class="helper">この入力で申込みや契約は発生しません。</p></div></div></div><p class="helper">個人情報、認証情報、非公開の取引内容やデータを記入しないでください。</p><div class="feedback-actions"><button class="button secondary" type="submit">下書きを TXT で保存</button><a id="feedback-link" class="button quiet" href="#feedback" target="_blank" rel="noopener noreferrer" hidden>公開窓口を開く ↗</a><a id="consultation-link" class="button quiet" href="#feedback" hidden>メール作成画面を開く ↗</a></div><p id="feedback-endpoint" class="helper">受信先は公開前に設定。今は下書きを保存できます。</p><p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p></form>
+    </section>
+  </main>
+  <footer class="site-footer"><p>Quant Compare <span id="version">β</span><span class="footer-separator">/</span>Python で動くローカルツール</p><p><a href="/README.md" target="_blank" rel="noopener">起動・保存・データの扱い</a><a id="repository-link" href="#" target="_blank" rel="noopener noreferrer" hidden>ソースコード ↗</a></p></footer>
+</body>
+</html>

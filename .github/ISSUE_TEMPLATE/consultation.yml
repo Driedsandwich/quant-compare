@@ -1,0 +1,27 @@
+name: 個別診断への関心
+description: 非機密の相談希望だけを伝える（契約・注文ではありません）
+title: "[相談希望] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このIssueは公開されます。ここは関心表明用です。データ・戦略・メールアドレス等は記入しないでください。
+        具体的な案件情報は X @Dried5andwich の DM で受けます（https://x.com/Dried5andwich）。価格・対応可否・納期は別途確認します。
+  - type: textarea
+    id: overview
+    attributes:
+      label: 解決したいこと・無料βで解決できなかった点
+      description: 公開してもよい一般的な概要だけを記入してください。
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: 希望する成果物・時期（任意）
+  - type: checkboxes
+    id: public-check
+    attributes:
+      label: 確認
+      options:
+        - label: 公開の関心表明であり、秘密情報を含まず、契約や注文ではないことを理解しています。
+          required: true

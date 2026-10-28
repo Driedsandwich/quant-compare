@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "label": "SYNTHETIC_TEMPLATE_REPLACE_WITH_OWN_DATA",
+  "instrument": "REPLACE_WITH_YOUR_SINGLE_ASSET",
+  "currency": "EUR",
+  "calendar": "synthetic example dates",
+  "price_basis": "synthetic simple returns",
+  "valuation_start": "2020-12-31",
+  "return_unit": "decimal",
+  "cost_model": "entry_before_return_exit_after",
+  "initial_position": 0,
+  "terminal_liquidation": true,
+  "cost_bps": 5,
+  "signal_lag_observations": 2,
+  "data_id": "REPLACE_WITH_YOUR_DATA_VERSION",
+  "code_id": "REPLACE_WITH_YOUR_CODE_VERSION",
+  "evaluation_period_status": "REPLACE_WITH_ACTUAL_PERIOD_STATUS",
+  "search_history_status": "REPLACE_WITH_ACTUAL_SEARCH_HISTORY"
+}
