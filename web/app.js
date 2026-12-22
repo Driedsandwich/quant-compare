@@ -32,7 +32,7 @@
       next: "申告条件の差も確認してください。一致は、両方に共通する誤りがないことを保証しません。",
     },
     COST_CONDITION_RECONCILED: {
-      title: "費用を揃えると、差が消える", tone: "good",
+      title: "費用を揃えると差が消える", tone: "good",
       next: "費用条件と、その条件に置き換えた計算を確認してください。唯一の根本原因を確定するものではありません。",
     },
     UNRESOLVED_DIFFERENCES: {
@@ -425,7 +425,7 @@
     } else if (!consultation && state.feedbackURL) {
       $("feedback-endpoint").textContent = `窓口：${state.feedbackURL.host}。リンクを開いた先で、送る内容を確認してください。下書きは自動送信されません。`;
     } else {
-      $("feedback-endpoint").textContent = "受信先は公開前に設定。今は下書きを保存できます。";
+      $("feedback-endpoint").textContent = "窓口は README の「感想・個別診断の相談」にあります。下書きはここで保存できます。";
     }
   }
   async function loadConfig() {
