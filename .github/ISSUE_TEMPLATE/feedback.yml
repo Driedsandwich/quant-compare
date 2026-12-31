@@ -40,6 +40,16 @@ body:
     attributes:
       label: OS・Python・ブラウザ・エラーコード
       description: 分かる範囲で。個人名を含むパスやログ全文は不要です。
+  - type: dropdown
+    id: author-kind
+    attributes:
+      label: 書いたのは（任意）
+      options:
+        - 人
+        - AI エージェント
+        - 両方
+    validations:
+      required: false
   - type: checkboxes
     id: public-check
     attributes:
